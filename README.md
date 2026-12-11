@@ -1,12 +1,14 @@
-# Dollaren og EM-obligationer i lokalvaluta, version 2
+# Dollaren og EM-obligationer i lokalvaluta, version 3
 
-📄 **Paper:** [`paper/EM_Paper_v2.pdf`](paper/EM_Paper_v2.pdf) · LaTeX-kilde: [`paper/EM_Paper_v2.tex`](paper/EM_Paper_v2.tex) · Version 1: tag [`v1.0`](https://github.com/ACP-dev1/dollar-em/tree/v1.0)
+📄 **Paper:** [`paper/EM_Paper_v3.pdf`](paper/EM_Paper_v3.pdf) · LaTeX-kilde: [`paper/EM_Paper_v3.tex`](paper/EM_Paper_v3.tex) · Version 1: tag [`v1.0`](https://github.com/ACP-dev1/dollar-em/tree/v1.0)
 
-Albert Claes Poulsen, Økonomisk Institut, Københavns Universitet. Selvstændigt analyseprojekt, november 2026.
+Albert Claes Poulsen, Økonomisk Institut, Københavns Universitet. Selvstændigt analyseprojekt, december 2026.
 
-**Spørgsmål:** Hvor dollarfølsomme er emerging markets-obligationer i lokalvaluta i de enkelte lande, hvordan afhænger det af, om investoren måler sit afkast i dollar eller euro og afdækker valutaen, og kan afkastet forudsiges?
+**Spørgsmål:** Hvor dollarfølsomme er emerging markets-obligationer i lokalvaluta i de enkelte lande, hvordan afhænger det af, om investoren måler sit afkast i dollar eller euro og afdækker valutaen, og kan afkastet forudsiges eller udnyttes?
 
 **Nyt i forhold til version 1:** Version 1 så på EMLC-fonden som helhed for en dollarinvestor og kunne kun opdele dollarfølsomheden i valuta og rente med en valutaproxy (CEW), der ikke matchede fondens lande. Version 2 konstruerer afkastet fra bunden for 12 lande, vægter dem med EMLC's faktiske historiske vægte og ser på fire investortyper.
+
+**Nyt i version 3:** Prognose- og tværsnitsafsnittet (afsnit 4.1–4.2) er erstattet af en forhåndsregistreret, markedsneutral carry-strategi, der høster carry separat i valutaen og i rentekurven. Se [`v3/`](v3/).
 
 ## Hovedresultater
 
@@ -22,8 +24,27 @@ Vægtet aggregat, februar 2006 – november 2026 ($N = 250$). Dollarbeta = proce
 - **Landene er meget forskellige:** dollarbetaen går fra −2,0 (Ungarn) og −1,9 (Brasilien) til −0,1 (Kina). Valutaen står for 76 % af følsomheden.
 - **En uafdækket euroinvestor har næsten ingen dollarrisiko**, fordi euroen selv svækkes, når dollaren styrkes. En euroinvestor i en "EUR-hedged" andelsklasse har derimod den fulde dollarrisiko.
 - **For euroinvestoren kommer dollarrisikoen fra Centraleuropa og Brasilien.** De asiatiske lande med styrede valutaer (Kina, Indien, Thailand, Malaysia) har positiv beta.
-- **Markedet som helhed kan ikke times:** ingen model slår det historiske gennemsnit uden for stikprøven.
-- **På tværs af lande:** at holde de fire EMLC-lande med det stærkeste kombinerede signal (carry, momentum og value) har givet 3,3 procentpoint mere om året end EMLC-porteføljen (*t* = 2,39). Det er dog ikke signifikant efter korrektion for, at fire signaler er testet, og det er koncentreret efter 2022.
+- **Hverken markedet eller den enkelte valutakurs kan forudsiges:** ingen model slår det historiske gennemsnit eller en random walk uden for stikprøven (hitrate for kursens retning 50–51 %). Terminskursen er derimod skæv: en højrentevaluta har i gennemsnit kun mistet en femtedel af renteforskellen (Fama-koefficient −0,22).
+
+## Version 3: forhåndsregistreret carry-strategi
+
+Fire strategier blev fastlagt i [`v3/FORHAANDSREGISTRERING.md`](v3/FORHAANDSREGISTRERING.md), før dataene blev læst (SHA-256 `568cd939…`, 10.12.2026 22:35 UTC). Februar 2005 – november 2026, efter 0,20 % handelsomkostninger, ensidede $p$-værdier korrigeret for fire test:
+
+| Strategi | Afkast p.a. | Vol. | Sharpe | $t$ | Holm $p$ | Romano-Wolf $p$ |
+|---|---|---|---|---|---|---|
+| P: carry på hele obligationsafkastet (primær) | 4,28 % | 10,97 % | 0,39 | 1,67 | 0,095 | 0,077 |
+| **F2: valuta-carry (termin/NDF)** | 3,73 % | 7,33 % | 0,51 | 2,16 | **0,046** | **0,037** |
+| **F3: rentekurve-carry (afdækkede obligationer/swaps)** | 3,41 % | 5,94 % | 0,57 | 2,73 | **0,013** | **0,025** |
+| F4: kompositsignal | 3,75 % | 9,80 % | 0,38 | 1,56 | 0,095 | 0,077 |
+| 50/50 F2 + F3 (valgt efter resultaterne) | 3,57 % | 5,35 % | 0,67 | 3,10 | – | – |
+
+- Den primære hypotese holdt ikke, men begge rene ben er signifikante efter korrektion. Produktets $t$-værdi er beskrivende.
+- Produktet har tjent penge i alle fire delperioder (ANOVA $p$ = 0,93 for ens gennemsnit). Som overlay på det EMLC-vægtede benchmark med 3 % tracking error har det givet 1,9 procentpoint mere om året.
+- **Forbehold:** universet mangler Tyrkiet og Rusland (store carry-crash), renterne er styringsrenter og ikke terminskurser/swaprenter (Kinas styringsrente er særligt misvisende), strategien taber i kriser (−12 % i efteråret 2008) og har en beta på 0,21 til benchmark. Den bør bekræftes med Bloomberg-data, før den bruges.
+
+![Strategien mod benchmark](resultater/fig_v3_benchmark.png)
+
+![De to ben og delperioder](resultater/fig_v3_ben.png)
 
 ![Dollarbeta pr. land](resultater/fig_lande.png)
 
@@ -31,7 +52,7 @@ Vægtet aggregat, februar 2006 – november 2026 ($N = 250$). Dollarbeta = proce
 
 ## Hurtig start
 
-Du kan læse paperet og alle tabeller uden at køre noget: [`paper/EM_Paper_v2.pdf`](paper/EM_Paper_v2.pdf) og [`resultater/`](resultater/).
+Du kan læse paperet og alle tabeller uden at køre noget: [`paper/EM_Paper_v3.pdf`](paper/EM_Paper_v3.pdf) og [`resultater/`](resultater/).
 
 For at genskabe resultaterne (Python 3.10+):
 
@@ -50,8 +71,15 @@ python3 hent_gratis_data.py
 # 4. Kør analysen: tabeller, figurer og noegletal.json i resultater/
 python3 analyse_v2.py
 
-# 5. Kompilér paperet (valgfrit, kræver LaTeX)
-cd paper && pdflatex EM_Paper_v2.tex && pdflatex EM_Paper_v2.tex
+# 5. Version 3: strategi, robusthed, uafhængig kontrol og tabeller/figurer til afsnit 4
+python3 v3/replikation_v2.py      # kontrol: genskaber v2's carry-tal præcist
+python3 v3/backtest_v3.py         # den forhåndsregistrerede test
+python3 v3/robusthed_F2_F3.py
+python3 v3/uafhaengig_kontrol.py  # genberegning skrevet fra bunden
+python3 v3/lav_paper_v3.py
+
+# 6. Kompilér paperet (valgfrit, kræver LaTeX)
+cd paper && pdflatex EM_Paper_v3.tex && pdflatex EM_Paper_v3.tex
 ```
 
 Ved senere kørsler genbruges de hentede rådata, så du ikke skal hente alt igen:
@@ -60,7 +88,7 @@ Ved senere kørsler genbruges de hentede rådata, så du ikke skal hente alt ige
 python3 hent_gratis_data.py --genbrug && python3 analyse_v2.py
 ```
 
-**Test uden internet:** `python3 hent_gratis_data.py --demo` kører hele beregningen på syntetiske data med kendte betaer.
+**Test uden internet:** `python3 hent_gratis_data.py --demo` kører hele beregningen på syntetiske data med kendte betaer. `python3 v3/backtest_v3.py --syntetisk null` og `--syntetisk carry` tester strategimotoren på data uden og med en indplantet carry-præmie.
 
 ## Data
 
@@ -101,21 +129,28 @@ Mangler en rentefil, springes landet over, og resultaterne afviger fra paperet. 
 - **Regressioner:** OLS med Newey-West-standardfejl (3 lags), AFE-dollarindeks som hovedspecifikation og det brede indeks som robusthed.
 - **Robusthed:** delperioder, asymmetri (stigende/faldende dollar), kontrol for VIX, US-renter og olie.
 - **Prognoser:** udvidende vindue (mindst 60 måneder), fortegnsbegrænsede koefficienter, Clark-West-test og økonomisk værdi (ΔCER). Holdout: 2022–2026.
-- **Tværsnit:** månedlig rangering af landene efter carry, momentum og value. Sammenlignes med at holde EMLC-porteføljen (kontrafaktisk benchmark).
+- **Strategi (v3):** rangvægtede long–short-porteføljer over 12 lande, valuta-carry og rentekurve-carry, dollarbeta afdækket med EUR/USD, 0,20 % omkostninger, Holm- og Romano-Wolf-korrektion (stationær bootstrap).
 
-Prædiktorer, fortegn, estimationsvindue, holdout og strategiregler står øverst i `analyse_v2.py`. De blev fastlagt, før prognoserne blev kørt, men det er ikke dokumenteret med et tidsstempel.
+Prædiktorer, fortegn, estimationsvindue og holdout står øverst i `analyse_v2.py`. De blev fastlagt, før prognoserne blev kørt, men det er ikke dokumenteret med et tidsstempel. Strategierne i version 3 er forhåndsregistreret med tidsstempel.
 
 ## Struktur
 
 ```
 hent_gratis_data.py             datahentning, afkastkonstruktion, vægtning
-analyse_v2.py                   regressioner, robusthed, prognoser, strategier
+analyse_v2.py                   regressioner, robusthed, prognoser, afdækning
+v3/FORHAANDSREGISTRERING.md     forhåndsregistrering af strategierne (før data blev læst)
+v3/backtest_v3.py               den forhåndsregistrerede backtest
+v3/robusthed_F2_F3.py           robusthed, delperioder, kriser, jackknife
+v3/uafhaengig_kontrol.py        uafhængig genberegning
+v3/replikation_v2.py            kontrol af, at data er identiske med v2
+v3/lav_paper_v3.py              tabeller og figurer til afsnit 4
+v3/resultater/                  resultater og afkastserier for strategierne
 requirements.txt                Python-pakker
 data/manuelt/                   manuelle data (kun vaegte_historisk.csv ligger i repoet)
 data/gratis/                    hentede rådata og afkast (genereres, ikke i repoet)
 resultater/                     tabeller (.tex), figurer (.pdf/.png), noegletal.json
-paper/EM_Paper_v2.tex           paperet; indlæser tabeller og figurer fra ../resultater/
-paper/EM_Paper_v2.pdf           færdigt paper
+paper/EM_Paper_v3.tex           paperet; indlæser tabeller og figurer fra ../resultater/
+paper/EM_Paper_v3.pdf           færdigt paper
 ```
 
 ## Fejlfinding
@@ -129,7 +164,8 @@ paper/EM_Paper_v2.pdf           færdigt paper
 ## Begrænsninger
 
 - Obligationsdelen bygger på én generisk 10-årig obligation pr. land, ikke en indekskurv. Valideret mod EMLC: korrelation 0,96, tracking error 3,3 procentpoint om året.
-- Afdækning er beregnet med styringsrenter, ikke terminskurser, så afvigelser fra dækket renteparitet er ikke med.
+- Afdækning og carry er beregnet med styringsrenter, ikke terminskurser og swaprenter, så afvigelser fra dækket renteparitet er ikke med. Kinas styringsrente ligger langt over den reelle finansieringsrente.
+- Strategiens univers er de 12 nuværende EMLC-lande; Tyrkiet og Rusland mangler.
 - De 12 lande dækker 68–83 % af EMLC.
 - Implicit valutavolatilitet og cross-currency basis kræver Bloomberg og er ikke med.
 - Samtidige regressioner viser eksponering, ikke kausalitet.
