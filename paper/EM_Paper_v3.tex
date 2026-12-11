@@ -74,7 +74,7 @@ Denne version undersøger derfor følgende:
 
 Analysen bygger på månedlige afkast fra 2006 til 2026, som er konstrueret fra bunden for 12 lande ud fra spotkurser, 10-årige statsrenter og styringsrenter. Konstruktionen gør opdelingen i en valutadel og en obligationsdel eksakt, og den gør det muligt at beregne afkastet for fire investortyper: en dollarinvestor, en uafdækket euroinvestor, en euroinvestor i en dollarafdækket andelsklasse og en fuldt afdækket euroinvestor. Landene vægtes med EMLC-fondens faktiske valutavægte, som er indsamlet fra fondens indberetninger til SEC for 2010--2026. Det konstruerede aggregat har en korrelation på 0,96 med EMLC.
 
-Analysen viser fire ting. \emph{For det første} er dollarfølsomheden meget forskellig på tværs af lande, fra $-2{,}0$ i Ungarn og $-1{,}9$ i Brasilien til $-0{,}1$ i Kina, og valutaen står for omkring tre fjerdedele af den. \emph{For det andet} er dollarfølsomheden næsten væk for en uafdækket euroinvestor: dollarbetaen falder fra $-1{,}33$ til $-0{,}19$ og er ikke signifikant på 5\,\%-niveau. Det skyldes, at euroen selv svækkes, når dollaren styrkes. Til gengæld har en euroinvestor i en andelsklasse, der afdækker dollar til euro, præcis den samme dollarrisiko som en dollarinvestor. Overraskende nok er det de centraleuropæiske lande, ikke de asiatiske, der giver euroinvestoren dollarrisiko. \emph{For det tredje} kan afkastet på EM-markedet som helhed ikke forudsiges en måned frem bedre end med det historiske gennemsnit, hverken for en dollar- eller en euroinvestor. \emph{For det fjerde} kan hverken markedet som helhed eller den enkelte valutakurs forudsiges, men terminskursen er skæv: en højrentevaluta har i gennemsnit kun mistet en femtedel af renteforskellen. En forhåndsregistreret long--short-strategi, der høster carry separat i valutaen og i rentekurven, har givet 3,6\,\% om året efter omkostninger med en Sharpe-ratio på 0,67 ($t=3{,}10$), og begge ben er signifikante efter korrektion for flere test. Den primære hypotese holdt dog ikke, universet mangler Tyrkiet og Rusland, og renterne er målt med styringsrenter, så resultatet skal bekræftes, før det bruges. For euroinvestoren har en simpel afdækningsregel hævet Sharpe-ratioen til 0,41, mod 0,36 ved altid at være uafdækket og 0,35 ved altid at være afdækket. Her er der set bort fra handelsomkostninger, og forskellen er ikke testet statistisk.
+Analysen viser fire ting. \emph{For det første} er dollarfølsomheden meget forskellig på tværs af lande, fra $-2{,}0$ i Ungarn og $-1{,}9$ i Brasilien til $-0{,}1$ i Kina, og valutaen står for omkring tre fjerdedele af den. \emph{For det andet} er dollarfølsomheden næsten væk for en uafdækket euroinvestor: dollarbetaen falder fra $-1{,}33$ til $-0{,}19$ og er ikke signifikant på 5\,\%-niveau. Det skyldes, at euroen selv svækkes, når dollaren styrkes. Til gengæld har en euroinvestor i en andelsklasse, der afdækker dollar til euro, præcis den samme dollarrisiko som en dollarinvestor. Overraskende nok er det de centraleuropæiske lande, ikke de asiatiske, der giver euroinvestoren dollarrisiko. \emph{For det tredje} kan afkastet på EM-markedet som helhed ikke forudsiges en måned frem bedre end med det historiske gennemsnit, hverken for en dollar- eller en euroinvestor. \emph{For det fjerde} kan hverken markedet som helhed eller den enkelte valutakurs forudsiges, men terminskursen er skæv: en højrentevaluta har i gennemsnit kun mistet en femtedel af renteforskellen. En forhåndsregistreret long--short-strategi, der høster carry separat i valutaen og i rentekurven, har givet 3,6\,\% om året efter omkostninger med en Sharpe-ratio på 0,67 ($t=3{,}10$), og begge ben er signifikante efter korrektion for flere test. En risikostyret version, der rangerer efter carry i forhold til risiko og skalerer ned, når VIX stiger, halverer de største fald. Den primære hypotese holdt dog ikke, universet mangler Tyrkiet og Rusland, og renterne er målt med styringsrenter, så resultatet skal bekræftes, før det bruges. For euroinvestoren har en simpel afdækningsregel hævet Sharpe-ratioen til 0,41, mod 0,36 ved altid at være uafdækket og 0,35 ved altid at være afdækket. Her er der set bort fra handelsomkostninger, og forskellen er ikke testet statistisk.
 
 % ---------------------------------------------------------------- teori
 \section{Teoretisk ramme}
@@ -282,15 +282,18 @@ Når der kontrolleres for ændringer i VIX, den amerikanske 10-årige rente og o
 \end{table}
 
 % ---------------------------------------------------------------- prognoser
+\FloatBarrier
+\needspace{22\baselineskip}
 \section{Kan afkastet forudsiges?}
+Afsnittet viser først, at kursen ikke kan forudsiges (4.1). Derefter bygges en markedsneutral carry-strategi, der udnytter, at terminskursen er skæv (4.2--4.4), og en risikostyret version af den (4.5).
 
 \subsection{Kursen kan ikke forudsiges, men terminskursen er skæv}
 \label{sec:kurs}
-Version 2 testede, om afkastet på markedet som helhed kan forudsiges en måned frem uden for stikprøven (februar 2012 -- november 2026, $N=178$). Svaret var nej. Hovedmodellen (carry, dollar-momentum og VIX), de fem univariate modeller og kombinationsprognosen havde alle et $R^2_{OOS}$ på nul eller derunder mod det historiske gennemsnit, for både dollar- og euroinvestoren, og ingen var signifikante på 5\,\%-niveau. Hitraterne på 56--60\,\% var ikke højere end andelen af måneder med positivt overskudsafkast (59 og 61\,\%). H5 og H6 understøttes ikke, og resultatet holder også i holdout-perioden 2022--2026 og på selve EMLC-fonden (afsnit \ref{sec:emlc}).
+Version 2 testede, om afkastet på markedet som helhed kan forudsiges en måned frem uden for stikprøven (februar 2012 -- november 2026, $N=178$). Svaret var nej. Hovedmodellen (carry, dollar-momentum og VIX), de fem univariate modeller og kombinationsprognosen havde alle et $R^2_{OOS}$ på nul eller derunder mod det historiske gennemsnit, for både dollar- og euroinvestoren, og ingen var signifikante på 5\,\%-niveau. Hitraterne på 56--60\,\% var ikke højere end andelen af måneder med positivt overskudsafkast (59 og 61\,\%). H5 og H6 understøttes ikke, og resultatet holder også i holdout-perioden 2022--2026 og på selve EMLC-fonden i 2015--2026, hvor ingen model forudsiger fondens afkast bedre end gennemsnittet.
 
 Tabel \ref{tab:kurs} går et skridt videre og spørger, om den enkelte valutakurs kan forudsiges. For hver af de 12 valutaer forudsiges næste måneds kursændring mod dollaren med en panelregression, som estimeres i et udvidende vindue på data, der var kendt på tidspunktet. Det giver 2.424 prognoser fra januar 2010 til november 2026. Ingen af modellerne slår en random walk: $R^2_{OOS}$ er negativ, og hitraten for kursens retning er 50--51\,\%, hvilket ikke kan skelnes fra et møntkast. Det gælder også, når kursen måles i forhold til de andre EM-valutaer.
 
-\begin{table}[htbp]
+\begin{table}[!hb]
 \centering
 \begin{threeparttable}
 \caption{Kan den enkelte valutakurs forudsiges? Prognoser uden for stikprøven, 2010--2026}
@@ -320,7 +323,7 @@ w_{c,t} = \kappa_t\left(\text{rang}(s_{c,t}) - \frac{N_t+1}{2}\right), \qquad \s
 \end{equation}
 så porteføljen er 1 krone lang og 1 krone kort. Valutabenet (F2) rangerer efter carry $i^c_{t-1}-i^{US}_{t-1}$ og rentekurvebenet (F3) efter rentespændet $y^{10}_{c,t}-i^c_{t-1}$, jf.\ \citet{koijen2018}. Den resterende dollarbeta afdækkes med EUR/USD ud fra landenes rullende 36-måneders betaer. Der trækkes 0,20\,\% i handelsomkostninger pr.\ enhed omsætning. Produktet er 50/50 af de to ben.
 
-\textbf{Forhåndsregistrering.} Fire strategier blev fastlagt i en forhåndsregistrering, før dataene blev læst (\url{v3/FORHAANDSREGISTRERING.md} i repoet). Filens SHA-256-værdi blev sendt med tidsstempel den 10.\ december 2026 kl.\ 22:35 UTC. P (carry på hele obligationsafkastet) var den primære hypotese. F2, F3 og F4 (v2's kompositsignal) var de øvrige. Familien testes med Holm-korrektion \citep{holm1979} og med \citet{romano2005}'s stepdown-procedure med stationær blok-bootstrap \citep{politis1994}. En strategi kaldes signifikant, kun hvis begge korrigerede $p$-værdier er under 0,05.
+\textbf{Forhåndsregistrering.} Fire strategier blev fastlagt i en forhåndsregistrering, før dataene blev læst (\url{v3/FORHAANDSREGISTRERING.md} i repoet). Tidsstemplet kan ikke efterprøves uafhængigt, men alle fire strategier rapporteres, også dem, der ikke holdt. P (carry på hele obligationsafkastet) var den primære hypotese. F2, F3 og F4 (v2's kompositsignal) var de øvrige. Familien testes med Holm-korrektion \citep{holm1979} og med stepdown-proceduren fra \citet{romano2005} med stationær blok-bootstrap \citep{politis1994}. En strategi kaldes signifikant, kun hvis begge korrigerede $p$-værdier er under 0,05.
 
 \subsection{Resultater}
 Tabel \ref{tab:fam} viser, at den primære hypotese ikke holder. P giver 4,3\,\% om året, men med en volatilitet på 11\,\% og $t=1{,}67$. H7a understøttes ikke. Det samme gælder kompositsignalet (F4). De to rene ben består derimod begge korrektioner: valuta-carry giver 3,7\,\% om året ($t=2{,}16$, Holm $p=0{,}046$), og rentekurve-carry giver 3,4\,\% ($t=2{,}73$, Holm $p=0{,}013$). H7b og H7c understøttes.
@@ -345,7 +348,7 @@ Benene korrelerer kun 0,29. Produktet giver derfor 3,6\,\% om året med en volat
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.86\textwidth]{../resultater/fig_v3_vaegte.pdf}
+\includegraphics[width=0.8\textwidth]{../resultater/fig_v3_vaegte.pdf}
 \caption{Gennemsnitlige positioner pr.\ land i de to ben, 2005--2026}
 \label{fig:vaegte}
 \end{figure}
@@ -368,7 +371,7 @@ Figur \ref{fig:bm} og tabel \ref{tab:bm3} sammenligner med det naturlige benchma
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.92\textwidth]{../resultater/fig_v3_benchmark.pdf}
+\includegraphics[width=0.8\textwidth]{../resultater/fig_v3_benchmark.pdf}
 \caption{Kumuleret afkast og drawdown for strategien, benchmark og benchmark med overlay. Grå felter: Lehman (sep.--nov.\ 2008) og covid (feb.--mar.\ 2020).}
 \label{fig:bm}
 \end{figure}
@@ -389,23 +392,7 @@ Tabel \ref{tab:rob3} viser, at produktets $t$-værdi ligger mellem 2,5 og 3,5 i 
 \end{threeparttable}
 \end{table}
 
-Tabel \ref{tab:per3} og figur \ref{fig:ben} deler perioden i fire. Produktet har tjent penge i alle fire, svagest i 2005--2009 (Sharpe 0,30) på grund af finanskrisen. Gennemsnittet er ikke signifikant forskelligt mellem perioderne (ANOVA $p=0{,}93$), og 97\,\% af alle 3-årsvinduer har givet et positivt afkast. Med en Sharpe-ratio på 0,67 er den forventede $t$-værdi i et 5-årsvindue kun 1,5, så de enkelte perioder kan ikke forventes at være signifikante hver for sig.
-
-Billedet for de to ben er mindre pænt. Valuta-carry gav næsten intet før 2010 (Sharpe 0,03) og det meste efter 2020 (1,07). Rentekurve-carry gjorde det modsatte og gav kun 0,16 efter 2020. Hvert ben alene har altså haft lange perioder uden afkast. Produktets stabilitet hviler på, at de to har suppleret hinanden, og der er ingen garanti for, at det fortsætter.
-
-\begin{table}[htbp]
-\centering
-\begin{threeparttable}
-\caption{Delperioder}
-\label{tab:per3}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\input{../resultater/tab_v3_perioder.tex}
-\begin{tablenotes}\footnotesize
-\item \emph{Note:} Afkast og volatilitet i procent p.a. Newey-West $t$-værdi for produktet. ANOVA: test af ens gennemsnitligt månedsafkast i de fire perioder.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
+Figur \ref{fig:ben} deler perioden i fire. Produktet har tjent penge i alle fire, svagest i 2005--2009 (Sharpe 0,30), og gennemsnittet er ikke signifikant forskelligt mellem perioderne (ANOVA $p=0{,}93$). De to ben har derimod haft hver deres gode perioder: valuta-carry gav næsten intet før 2010 og det meste efter 2020, rentekurve-carry det modsatte. Produktets stabilitet hviler på, at de to supplerer hinanden, og der er ingen garanti for, at det fortsætter.
 
 \begin{figure}[htbp]
 \centering
@@ -414,17 +401,46 @@ Billedet for de to ben er mindre pænt. Valuta-carry gav næsten intet før 2010
 \label{fig:ben}
 \end{figure}
 
-Strategien er en carry-strategi og taber i akutte risk-off-episoder (tabel \ref{tab:krise}). Produktet tabte 12\,\% i efteråret 2008 og 9\,\% i marts 2020, mens det tjente 12\,\% under Feds stramning i 2022, hvor renterne i Latinamerika var langt over de amerikanske. Valutabenet falder signifikant, når VIX stiger ($-0{,}11$\,\% pr.\ VIX-point, $t=-2{,}6$).
+\subsection{Risikostyring: samme præmie med mindre fald}
+\label{sec:risiko}
+Strategien er en carry-strategi og taber, når frygten stiger: 12\,\% i efteråret 2008 og 9\,\% i marts 2020. Valutabenet falder signifikant, når VIX stiger ($-0{,}11$\,\% pr.\ VIX-point, $t=-2{,}6$). To enkle regler kan mindske faldene uden at give afkald på præmien.
+
+\textbf{Carry i forhold til risiko.} I stedet for at rangere landene efter carry alene rangeres de efter carry pr.\ enhed risiko:
+\begin{equation}
+s_{c,t} = \frac{\text{carry}_{c,t}}{\sigma_{c,t}},
+\end{equation}
+hvor $\sigma_{c,t}$ er landets volatilitet over de seneste 36 måneder. Et land med 6\,\% i rente og 5\,\% volatilitet rangeres dermed over et land med 10\,\% i rente og 15\,\% volatilitet. Præmien høstes der, hvor den er billigst i risiko.
+
+\textbf{Mindre position, når frygten stiger.} Positionen skaleres med VIX i forhold til VIX' eget gennemsnit:
+\begin{equation}
+k_t = \min\!\left(1,\ \frac{\overline{\text{VIX}}^{\,12}_{t-1}}{\text{VIX}_{t-1}}\right).
+\end{equation}
+Er VIX dobbelt så høj som sit 12-måneders gennemsnit, halveres positionen. Begge regler bruger kun information, der var kendt ved månedens start. Carry-præmien er størst i rolige perioder, og carry-crash falder sammen med stigninger i den globale volatilitet \citep{menkhoff2012,brunnermeier2008}.
 
 \begin{table}[htbp]
 \centering
 \begin{threeparttable}
-\caption{Kumuleret afkast i kriseperioder, procent}
-\label{tab:krise}
+\caption{Den rene carry-præmie mod den risikostyrede version, februar 2005 -- oktober 2026}
+\label{tab:risiko}
 \footnotesize
-\input{../resultater/tab_v3_kriser.tex}
+\setlength{\tabcolsep}{4pt}
+\input{../resultater/tab_v3_risikostyring.tex}
+\begin{tablenotes}\footnotesize
+\item \emph{Note:} Efter omkostninger. Afkast, volatilitet og fald i procent. Ren carry-præmie: 50/50-produktet fra afsnit \ref{sec:strategi}. Risikostyret: samme produkt med carry-til-risiko i begge ben og VIX-skalering. Samme vol.: den risikostyrede version gearet op til den rene præmies volatilitet.
+\end{tablenotes}
 \end{threeparttable}
 \end{table}
+
+Tabel \ref{tab:risiko} viser resultatet. Ved sin naturlige størrelse halverer den risikostyrede version det største fald ($-8{,}1$ mod $-15{,}9$\,\%) og covid-tabet ($-3{,}0$ mod $-8{,}7$\,\%) mod et lidt lavere afkast. Den rimelige sammenligning er dog ved samme risiko (figur \ref{fig:risiko}). Her giver den 5,1\,\% om året mod 3,6\,\%, og Sharpe-ratioen stiger fra 0,67 til 0,95. Fordelen er tydeligst under covid. I finanskrisen er forskellen ved samme risiko lille, og under Kina-uroen i 2015 klarede den risikostyrede version sig dårligere.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../resultater/fig_v3_risikostyring.pdf}
+\caption{Den rene carry-præmie (grå) mod den risikostyrede version (rød), skaleret til samme volatilitet. Grå felter i panel A: Lehman og covid.}
+\label{fig:risiko}
+\end{figure}
+
+Reglerne er eksplorative og indgik ikke i forhåndsregistreringen. Tre tests taler for, at forbedringen er reel. Sharpe-ratioen ligger mellem 0,83 og 0,96 for alle 12 kombinationer af volatilitets- og VIX-vindue, så resultatet hviler ikke på én bestemt indstilling. Når VIX-skaleringen forskydes tilfældigt i tid, eller landenes volatiliteter byttes rundt, forsvinder gevinsten ($p<0{,}001$ i begge placebo-tests). Og den risikostyrede version slår den rene præmie i både første og anden halvdel af perioden. Den præcise finjustering er derimod støj: sandsynligheden for backtest-overfitting \citep{bailey2017} er 0,20, når der vælges mellem forskellige idéer, men 0,53, når finjusteringerne regnes med. En realistisk forventning er derfor en Sharpe-ratio omkring 0,85, og reglerne bør forhåndsregistreres og følges på nye data.
 
 \subsection{Afdækningsbeslutningen for euroinvestoren}
 For en euroinvestor er det centrale spørgsmål ikke kun, om afkastet kan forudsiges, men om valutaen skal afdækkes. Hovedmodellens prognose for euroinvestorens valutaoverskudsafkast ($r^B-r^D$) har et negativt $R^2_{OOS}$ ($-1{,}0$\,\%), men Clark-West-testen er signifikant på 10\,\%-niveau ($p=0{,}05$). Tabel \ref{tab:afd} viser, at afdækningsreglen har hævet Sharpe-ratioen fra 0,36 for en altid uafdækket investor og 0,35 for en altid afdækket investor til 0,41. Reglen har holdt valutaen uafdækket i 66\,\% af månederne. For dollarinvestoren giver reglen ingen gevinst. Her er det mest bemærkelsesværdige, at en altid afdækket dollarinvestor har haft en langt højere Sharpe-ratio (0,50) end en uafdækket (0,18). Valutarisikoen er altså ikke blevet betalt for en dollarinvestor i perioden. H8 understøttes, men forskellen i Sharpe-ratio er ikke testet formelt og bør ses som en indikation.
@@ -449,24 +465,6 @@ For en euroinvestor er det centrale spørgsmål ikke kun, om afkastet kan foruds
 \label{fig:strat}
 \end{figure}
 
-\subsection{Robusthed: EMLC-fonden}
-\label{sec:emlc}
-Som robusthed er prognoserne for markedet som helhed (afsnit \ref{sec:kurs}) gentaget på selve EMLC-fonden for 2015--2026 ($N=136$) i tabel \ref{tab:progemlc}. Resultaterne er de samme: ingen model forudsiger fondens afkast bedre end gennemsnittet, hverken for en dollar- eller en euroinvestor.
-
-\begin{table}[htbp]
-\centering
-\begin{threeparttable}
-\caption{Forudsigelse af EMLC-fondens overskudsafkast uden for stikprøven}
-\label{tab:progemlc}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\input{../resultater/tab_prognose_emlc.tex}
-\begin{tablenotes}\footnotesize
-\item \emph{Note:} EMLC-fonden, august 2015 -- november 2026. Prædiktorerne er de samme som for aggregatet. Udvidende vindue med mindst 60 måneder, fortegnsbegrænsede koefficienter. $R^2_{OOS}$ i procent mod det historiske gennemsnit. CW $p$: ensidet Clark-West-test. Hit: andel måneder med rigtigt fortegn (\%). $\Delta$CER: gevinst i sikkerhedsækvivalent afkast i procentpoint p.a.\ for en investor med risikoaversion 3.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
-
 % ---------------------------------------------------------------- diskussion
 \section{Diskussion}
 
@@ -480,7 +478,7 @@ Prognosedelen bekræfter, at hverken markedet som helhed eller den enkelte valut
 
 \emph{For det andet} er renterne målt med styringsrenter, ikke med terminskurser og swapkurver. Afvigelser fra dækket renteparitet \citep{du2018} betyder, at den renteforskel, man faktisk får i en termin eller NDF, kan være en anden. Kina er et tydeligt eksempel: BIS' styringsrente for Kina har ligget på 3--6\,\%, mens den reelle korte finansieringsrente har været omkring 2\,\%. Rentekurvebenet har derfor været kort kinesisk varighed i 99\,\% af månederne (figur \ref{fig:vaegte}), delvist på grund af en målefejl. Uden Kina falder produktets $t$-værdi fra 3,10 til 2,78. Obligationsafkastene bygger desuden på én generisk 10-årig obligation pr.\ land, mens en implementering med swaps ville bruge swaprenter.
 
-\emph{For det tredje} er strategien ikke risikofri, selv om den er long--short. Den har en korrelation på 0,50 og en beta på 0,21 med benchmark, og den taber, når VIX stiger. Det er i tråd med, at carry-afkast er en betaling for crashrisiko \citep{brunnermeier2008,lustig2011}, ikke en fejlprissætning, der kan høstes gratis. Som overlay øger strategien derfor volatiliteten og drawdowns i netop de måneder, hvor benchmark også falder. Merafkastet skal ses som en risikopræmie, ikke som alfa i streng forstand.
+\emph{For det tredje} er strategien ikke risikofri, selv om den er long--short. Den har en korrelation på 0,50 og en beta på 0,21 med benchmark, og den taber, når VIX stiger. Det er i tråd med, at carry-afkast er en betaling for crashrisiko \citep{brunnermeier2008,lustig2011}, ikke en fejlprissætning, der kan høstes gratis. Som overlay øger strategien derfor volatiliteten og drawdowns i netop de måneder, hvor benchmark også falder. Merafkastet skal ses som en risikopræmie, ikke som alfa i streng forstand. Risikostyringen i afsnit \ref{sec:risiko} mindsker faldene, men fjerner dem ikke: ved samme risiko tabte den risikostyrede version stadig 11\,\% i efteråret 2008.
 
 \emph{For det fjerde} er der testet mange specifikationer i projektet som helhed, og strategien er formuleret, efter at v2's resultater var kendt. Forhåndsregistreringen begrænser problemet for de fire test i familien, men ikke helt: den primære hypotese holdt ikke, og produktet blev sammensat af de to ben, der bestod. Det er kun produktet, der klarer tærsklen på $t>3$, som \citet{harvey2016} foreslår for nye faktorer, og dets $t$-værdi er beskrivende. Omvendt er de rapporterede tal konservative på ét punkt: koden krævede obligationsdata også i valutabenet, så fx Brasilien først kommer med i 2007. En ren valutaberegning giver $t=2{,}75$ for valutabenet og $3{,}55$ for produktet.
 
@@ -499,7 +497,7 @@ Denne version har undersøgt, hvor dollarfølsomme EM-obligationer i lokalvaluta
 
 Analysen viser, at dollarfølsomheden for en dollarinvestor er negativ i 11 af 12 lande og varierer fra $-2{,}0$ i Ungarn til $-0{,}1$ i Kina. Valutaen står for 76\,\% af følsomheden, og obligationsdelen er størst i lande med mange udenlandske investorer. For en uafdækket euroinvestor er dollarbetaen kun $-0{,}19$ og ikke signifikant, mens en euroinvestor i en dollarafdækket andelsklasse har den samme dollarbeta som en dollarinvestor ($-1{,}33$).
 
-Hverken markedet som helhed eller den enkelte valutakurs kan forudsiges bedre end med det historiske gennemsnit eller en random walk. Terminskursen er derimod skæv: en højrentevaluta har i gennemsnit kun mistet en femtedel af renteforskellen. En forhåndsregistreret, markedsneutral strategi, der høster carry separat i valutaen og i rentekurven, har givet 3,6\,\% om året efter omkostninger med en Sharpe-ratio på 0,67 ($t=3{,}10$). Begge ben er signifikante efter korrektion for flere test, men den primære hypotese, carry på hele obligationsafkastet, holdt ikke. Resultatet er robust over perioder og varianter, men bygger på et univers uden Tyrkiet og Rusland og på styringsrenter i stedet for terminskurser. Det bør afprøves på begge punkter, før det bruges.
+Hverken markedet som helhed eller den enkelte valutakurs kan forudsiges bedre end med det historiske gennemsnit eller en random walk. Terminskursen er derimod skæv: en højrentevaluta har i gennemsnit kun mistet en femtedel af renteforskellen. En forhåndsregistreret, markedsneutral strategi, der høster carry separat i valutaen og i rentekurven, har givet 3,6\,\% om året efter omkostninger med en Sharpe-ratio på 0,67 ($t=3{,}10$). Begge ben er signifikante efter korrektion for flere test, men den primære hypotese, carry på hele obligationsafkastet, holdt ikke. To enkle risikoregler, carry i forhold til risiko og nedskalering, når VIX stiger, har hævet Sharpe-ratioen til omkring 0,85--0,95 og halveret de største fald, men de er eksplorative. Resultatet er robust over perioder og varianter, men bygger på et univers uden Tyrkiet og Rusland og på styringsrenter i stedet for terminskurser. Det bør afprøves på begge punkter, før det bruges.
 
 Samlet set viser analysen, at spørgsmålet ``hvor dollarfølsomme er EM-obligationer i lokalvaluta?'' ikke har ét svar. Svaret afhænger af, hvilke lande man ejer, hvilken valuta man måler i, og hvordan man afdækker. Og selv om ingen kan sige, hvor kursen går hen, kan forskellen mellem landene høstes, så længe man accepterer risikoen for crash.
 
@@ -508,6 +506,7 @@ Samlet set viser analysen, at spørgsmålet ``hvor dollarfølsomme er EM-obligat
 \begin{thebibliography}{99}\small
 \setlength{\itemsep}{0.15em}
 \bibitem[Asness et al.(2013)]{asness2013} Asness, C., Moskowitz, T. og Pedersen, L. (2013). Value and Momentum Everywhere. \emph{Journal of Finance}, 68(3), 929--985.
+\bibitem[Bailey et al.(2017)]{bailey2017} Bailey, D., Borwein, J., López de Prado, M. og Zhu, Q. (2017). The Probability of Backtest Overfitting. \emph{Journal of Computational Finance}, 20(4), 39--69.
 \bibitem[Brunnermeier et al.(2008)]{brunnermeier2008} Brunnermeier, M., Nagel, S. og Pedersen, L. (2008). Carry Trades and Currency Crashes. \emph{NBER Macroeconomics Annual}, 23, 313--347.
 \bibitem[Avdjiev et al.(2019)]{avdjiev2019} Avdjiev, S., Du, W., Koch, C. og Shin, H. S. (2019). The Dollar, Bank Leverage, and Deviations from Covered Interest Parity. \emph{American Economic Review: Insights}, 1(2), 193--208.
 \bibitem[Campbell og Thompson(2008)]{campbell2008} Campbell, J. og Thompson, S. (2008). Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average? \emph{Review of Financial Studies}, 21(4), 1509--1531.
@@ -522,6 +521,7 @@ Samlet set viser analysen, at spørgsmålet ``hvor dollarfølsomme er EM-obligat
 \bibitem[Lustig et al.(2011)]{lustig2011} Lustig, H., Roussanov, N. og Verdelhan, A. (2011). Common Risk Factors in Currency Markets. \emph{Review of Financial Studies}, 24(11), 3731--3777.
 \bibitem[Menkhoff et al.(2012)]{menkhoff2012} Menkhoff, L., Sarno, L., Schmeling, M. og Schrimpf, A. (2012). Currency Momentum Strategies. \emph{Journal of Financial Economics}, 106(3), 660--684.
 \bibitem[Newey og West(1987)]{newey1987} Newey, W. og West, K. (1987). A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix. \emph{Econometrica}, 55(3), 703--708.
+\bibitem[Menkhoff et al.(2012)]{menkhoff2012} Menkhoff, L., Sarno, L., Schmeling, M. og Schrimpf, A. (2012). Carry Trades and Global Foreign Exchange Volatility. \emph{Journal of Finance}, 67(2), 681--718.
 \bibitem[Politis og Romano(1994)]{politis1994} Politis, D. og Romano, J. (1994). The Stationary Bootstrap. \emph{Journal of the American Statistical Association}, 89(428), 1303--1313.
 \bibitem[Rapach et al.(2010)]{rapach2010} Rapach, D., Strauss, J. og Zhou, G. (2010). Out-of-Sample Equity Premium Prediction: Combination Forecasts and Links to the Real Economy. \emph{Review of Financial Studies}, 23(2), 821--862.
 \bibitem[Romano og Wolf(2005)]{romano2005} Romano, J. og Wolf, M. (2005). Stepwise Multiple Testing as Formalized Data Snooping. \emph{Econometrica}, 73(4), 1237--1282.

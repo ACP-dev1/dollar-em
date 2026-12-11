@@ -69,6 +69,8 @@ FRED_GLOBAL = {
     "USD_AFE": "DTWEXAFEGS",      # Fed dollarindeks mod avancerede økonomier (uden EM)
     "USD_PER_EUR_FRED": "DEXUSEU",
     "VIX": "VIXCLS",
+    "VXEEM": "VXEEMCLS",          # CBOE EM-volatilitetsindeks (optioner på EEM), fra 2011 - til beskyttelse (v3)
+    "EVZ": "EVZCLS",              # CBOE EUR/USD-volatilitetsindeks - til beskyttelse (v3)
     "BRENT": "DCOILBRENTEU",
     "US2Y": "DGS2",
     "US10Y": "DGS10",

@@ -42,6 +42,10 @@ Fire strategier blev fastlagt i [`v3/FORHAANDSREGISTRERING.md`](v3/FORHAANDSREGI
 - Produktet har tjent penge i alle fire delperioder (ANOVA $p$ = 0,93 for ens gennemsnit). Som overlay på det EMLC-vægtede benchmark med 3 % tracking error har det givet 1,9 procentpoint mere om året.
 - **Forbehold:** universet mangler Tyrkiet og Rusland (store carry-crash), renterne er styringsrenter og ikke terminskurser/swaprenter (Kinas styringsrente er særligt misvisende), strategien taber i kriser (−12 % i efteråret 2008) og har en beta på 0,21 til benchmark. Den bør bekræftes med Bloomberg-data, før den bruges.
 
+**Risikostyring (afsnit 4.5, eksplorativt):** Ranger landene efter carry i forhold til risiko, og skalér positionen ned, når VIX ligger over sit 12-måneders gennemsnit. Sharpe stiger fra 0,67 til 0,95, og det største fald halveres (−8,1 % mod −15,9 %). Parameterplateau 0,83–0,96, placebo $p<0{,}001$, men PBO 0,53 for finjusteringer; realistisk Sharpe omkring 0,85.
+
+![Ren præmie mod risikostyret](resultater/fig_v3_risikostyring.png)
+
 ![Strategien mod benchmark](resultater/fig_v3_benchmark.png)
 
 ![De to ben og delperioder](resultater/fig_v3_ben.png)
@@ -144,6 +148,12 @@ v3/robusthed_F2_F3.py           robusthed, delperioder, kriser, jackknife
 v3/uafhaengig_kontrol.py        uafhængig genberegning
 v3/replikation_v2.py            kontrol af, at data er identiske med v2
 v3/lav_paper_v3.py              tabeller og figurer til afsnit 4
+v3/lav_risikostyring_v3.py      figur og tabel til afsnit 4.5 (ren præmie mod risikostyret)
+v3/drawdown_v3.py               eksplorativ: beta-neutral, regionsneutral, risikobalanceret, VIX-regime
+v3/optimering_v3.py             eksplorativ: carry-til-risiko, udglatning, walk-forward, deflated Sharpe
+v3/overfitting_v3.py            overfitting-tests: parametergitter, halvdele, PBO, placebo
+v3/hent_beskyttelsesdata.py     henter VXEEM, EVZ (FRED) og VIX-futures (CBOE, fra 2013)
+v3/beskyttelse_v3.py            eksplorativ: gearing + crashbeskyttelse (puts og VIX-futures)
 v3/resultater/                  resultater og afkastserier for strategierne
 requirements.txt                Python-pakker
 data/manuelt/                   manuelle data (kun vaegte_historisk.csv ligger i repoet)

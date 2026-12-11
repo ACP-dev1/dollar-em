@@ -1,0 +1,159 @@
+{
+ "varianter": [
+  {
+   "variant": "V0 Basis",
+   "afkast": 3.572,
+   "vol": 5.3457,
+   "sharpe": 0.6682,
+   "t": 3.1028,
+   "maks_fald": -15.8995,
+   "efteraar_2008": -12.0228,
+   "covid": -8.6675,
+   "skaevhed": -1.2413
+  },
+  {
+   "variant": "O1 Carry-til-risiko",
+   "afkast": 3.2165,
+   "vol": 3.8953,
+   "sharpe": 0.8258,
+   "t": 3.9559,
+   "maks_fald": -10.8314,
+   "efteraar_2008": -8.9608,
+   "covid": -5.6784,
+   "skaevhed": -1.2297
+  },
+  {
+   "variant": "O2 Carry + value (valuta)",
+   "afkast": 2.9296,
+   "vol": 5.4554,
+   "sharpe": 0.537,
+   "t": 2.449,
+   "maks_fald": -14.8704,
+   "efteraar_2008": -11.609,
+   "covid": -9.7331,
+   "skaevhed": -1.4458
+  },
+  {
+   "variant": "O3 Udglattede signaler",
+   "afkast": 4.0377,
+   "vol": 5.339,
+   "sharpe": 0.7563,
+   "t": 3.4338,
+   "maks_fald": -15.0431,
+   "efteraar_2008": -10.9983,
+   "covid": -8.5138,
+   "skaevhed": -1.0581
+  },
+  {
+   "variant": "O4 Dynamiske benvægte",
+   "afkast": 3.4451,
+   "vol": 5.2842,
+   "sharpe": 0.652,
+   "t": 3.036,
+   "maks_fald": -15.8083,
+   "efteraar_2008": -11.8731,
+   "covid": -8.5547,
+   "skaevhed": -1.2562
+  },
+  {
+   "variant": "O5 EM-valutaregime",
+   "afkast": 3.5568,
+   "vol": 4.5451,
+   "sharpe": 0.7826,
+   "t": 3.5646,
+   "maks_fald": -11.7419,
+   "efteraar_2008": -8.7172,
+   "covid": -6.7815,
+   "skaevhed": -0.6474
+  },
+  {
+   "variant": "V4 VIX-regime",
+   "afkast": 3.5511,
+   "vol": 4.5421,
+   "sharpe": 0.7818,
+   "t": 3.6017,
+   "maks_fald": -12.697,
+   "efteraar_2008": -9.7669,
+   "covid": -4.4526,
+   "skaevhed": -0.6524
+  },
+  {
+   "variant": "O6 Carry-til-risiko + VIX",
+   "afkast": 3.118,
+   "vol": 3.2871,
+   "sharpe": 0.9486,
+   "t": 4.4283,
+   "maks_fald": -8.0621,
+   "efteraar_2008": -6.8225,
+   "covid": -2.9602,
+   "skaevhed": -0.4269
+  },
+  {
+   "variant": "O6 Carry + value (valuta) + VIX",
+   "afkast": 3.0023,
+   "vol": 4.482,
+   "sharpe": 0.6699,
+   "t": 3.0633,
+   "maks_fald": -11.3195,
+   "efteraar_2008": -9.1503,
+   "covid": -4.9369,
+   "skaevhed": -0.6361
+  },
+  {
+   "variant": "O6 Udglattede signaler + VIX",
+   "afkast": 3.9631,
+   "vol": 4.5784,
+   "sharpe": 0.8656,
+   "t": 3.9213,
+   "maks_fald": -12.0509,
+   "efteraar_2008": -9.1751,
+   "covid": -4.4142,
+   "skaevhed": -0.5541
+  },
+  {
+   "variant": "O6 Dynamiske benvægte + VIX",
+   "afkast": 3.4279,
+   "vol": 4.4734,
+   "sharpe": 0.7663,
+   "t": 3.5399,
+   "maks_fald": -12.6271,
+   "efteraar_2008": -9.6674,
+   "covid": -4.3662,
+   "skaevhed": -0.6782
+  }
+ ],
+ "walk_forward": {
+  "variant": "Walk-forward-valg",
+  "afkast": 3.511346554486529,
+  "vol": 3.522014375274128,
+  "sharpe": 0.9969711024286296,
+  "t": 3.8675922852105655,
+  "maks_fald": -6.243201318703484,
+  "efteraar_2008": 0.0,
+  "covid": -2.960249888578448,
+  "skaevhed": -0.3577384553049194
+ },
+ "valg": {
+  "2012": "O6 Udglattede signaler + VIX",
+  "2013": "O6 Udglattede signaler + VIX",
+  "2014": "O6 Udglattede signaler + VIX",
+  "2015": "O6 Udglattede signaler + VIX",
+  "2016": "O6 Carry-til-risiko + VIX",
+  "2017": "O6 Udglattede signaler + VIX",
+  "2018": "O6 Udglattede signaler + VIX",
+  "2019": "O6 Carry-til-risiko + VIX",
+  "2020": "O6 Carry-til-risiko + VIX",
+  "2021": "O6 Carry-til-risiko + VIX",
+  "2022": "O6 Carry-til-risiko + VIX",
+  "2023": "O6 Carry-til-risiko + VIX",
+  "2024": "O6 Carry-til-risiko + VIX",
+  "2025": "O6 Carry-til-risiko + VIX",
+  "2026": "O3 Udglattede signaler"
+ },
+ "dsr": {
+  "bedste": "O6 Carry-til-risiko + VIX",
+  "p": 0.9984254348504313,
+  "sr0_pa": 0.22679734049095998,
+  "n_forsoeg": 25
+ }
+}
